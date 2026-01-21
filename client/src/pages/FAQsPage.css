@@ -1,0 +1,43 @@
+.faq-FAQsPage-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 60px;
+    gap: 20px;
+}
+
+h2 {
+    font-size: 56px;
+}
+
+.faq-FAQsPage-container-content {
+    max-width: 1300px;
+    display: flex;
+    gap: 20px;
+}
+
+.faq-FAQsPage-container-content-left,
+.faq-FAQsPage-container-content-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+@media (max-width:1020px) {
+
+    h2 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width:768px) {
+    .faq-FAQsPage-container-content {
+        flex-direction: column;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+}

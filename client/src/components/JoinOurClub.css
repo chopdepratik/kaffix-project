@@ -1,0 +1,103 @@
+.join-club-section {
+    background-image: url("https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-2TVQNH6.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    padding: 100px 5%;
+    display: flex;
+    align-items: center;
+}
+
+/* Orange Card */
+.join-club-container {
+    background-color: #e08b2f;
+    padding: 60px;
+    border-radius: 18px;
+    max-width: 620px;
+    width: 50%;
+    color: #fff;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Text */
+.club-subtitle {
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    opacity: 0.9;
+}
+
+.club-title {
+    font-size: 42px;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.club-desc {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Form */
+.club-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.club-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.club-form button {
+    padding: 14px 26px;
+    background-color: #EFDCAB;
+    color: var(--e-global-color-primary);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.club-form button:hover {
+    background-color: #1c120c;
+}
+
+/* Responsive */
+
+
+
+@media (max-width: 1065px) {
+    .club-form input {
+        width: 100%;
+    }
+
+    .club-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .join-club-container {
+        padding: 40px;
+    }
+
+    .club-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width:900px) {
+    .join-club-container {
+        width: 100%;
+    }
+}

@@ -1,0 +1,90 @@
+/* Using your defined global colors */
+:root {
+    --e-global-color-accent: #807A79;
+    --e-global-color-primary: #D98930;
+    --e-global-color-secondary: #443627;
+}
+
+.faq-section {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    text-align: left;
+
+}
+
+.faq-header span {
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--e-global-color-secondary);
+}
+
+.faq-header h2 {
+    font-size: 56px;
+    margin: 10px 0 40px;
+    font-weight: 700;
+    color: #2D2D2D;
+    line-height: 1.2;
+}
+
+.faq-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.faq-question {
+    background-color: var(--e-global-color-primary);
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.faq-icon {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Arrow points up when active */
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    text-align: left;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    /* Added left padding as requested */
+    padding: 20px 0 20px 30px;
+}
+
+.faq-answer p {
+    color: var(--e-global-color-accent);
+    line-height: 1.6;
+    font-size: 16px;
+    margin: 0;
+}
+
+.header-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}

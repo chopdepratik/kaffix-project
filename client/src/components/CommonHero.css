@@ -1,0 +1,104 @@
+.common-hero {
+    position: relative;
+    width: 100%;
+    height: 40vh;
+    /* Shorter than main hero */
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    /* Default background if none provided via inline style */
+    background-color: #1a1410;
+}
+
+.common-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+.common-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #443627;
+    opacity: 0.75;
+    z-index: 2;
+}
+
+.common-hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.common-hero-title {
+    font-size: 56px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.common-hero-breadcrumb {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #EFDCAB;
+    /* Use primary color or fallback */
+}
+
+.common-hero-breadcrumb span {
+    color: white;
+    margin: 0 5px;
+}
+
+.common-hero-meta {
+    font-size: 14px;
+    font-weight: 500;
+    color: #EFDCAB;
+    margin-top: 15px;
+    letter-spacing: 0.5px;
+}
+
+.common-hero-meta span {
+    margin-left: 15px;
+    position: relative;
+}
+
+.common-hero-meta span::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #EFDCAB;
+    border-radius: 50%;
+    display: none;
+    /* Just a dot if needed, but the image shows them side by side */
+}
+
+@media (max-width: 768px) {
+    .common-hero {
+        height: 50vh;
+    }
+
+    .common-hero-title {
+        font-size: 48px;
+    }
+}

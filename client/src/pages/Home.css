@@ -1,0 +1,69 @@
+.home-faq-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px;
+    padding: 100px 10%;
+    /* max-width: 1400px; */
+    width: 100%;
+    margin: 0 auto;
+
+}
+
+.faq-contact-container {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+
+    /* ensure flex items stretch if needed, though default is yes */
+}
+
+
+.faq-contact-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 20px;
+}
+
+.faq-contact-container .faq-contact {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    background-color: var(--e-global-color-primary, #D98930);
+    /* Method to fallback if var not defined, though usually needs var defined */
+    padding: 10px;
+    border-radius: 15px;
+    color: white;
+    width: auto;
+    max-width: 80%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.faq-contact p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+    color: white;
+}
+
+
+
+/* Responsive */
+@media (max-width: 1020px) {
+    .home-faq-wrapper {
+        flex-direction: column-reverse;
+
+        padding: 40px 20px;
+    }
+
+    .faq-contact-container,
+    .home-faq-wrapper .left {
+        width: 100%;
+    }
+}

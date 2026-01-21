@@ -1,0 +1,48 @@
+.tag-container-route {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tag-container-route h1 {
+    font-size: 80px;
+    font-weight: 700;
+    color: #1a1410;
+    letter-spacing: 1px;
+}
+
+.tag-container-route h2 {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--e-global-color-primary);
+    letter-spacing: 1px;
+}
+
+.tag-container-route h2:hover {
+    color: #1a1410
+}
+
+@media (max-width:1020px) {
+    .tag-container-route h1 {
+        font-size: 60px;
+        font-weight: 500;
+    }
+
+    .tag-container-route h2 {
+        font-size: 40px;
+        font-weight: 500;
+    }
+}
+
+@media (max-width:768px) {
+    .tag-container-route h1 {
+        font-size: 40px;
+    }
+
+    .tag-container-route h2 {
+        font-size: 32px;
+    }
+}

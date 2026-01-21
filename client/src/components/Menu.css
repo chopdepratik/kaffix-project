@@ -1,0 +1,138 @@
+/* Variables and Base Styles */
+:root {
+    --e-global-color-accent: #807A79;
+    --e-global-color-primary: #D98930;
+    --e-global-color-secondary: #443627;
+}
+
+.menu-section {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    /* Fallback to sans-serif */
+    text-align: center;
+
+}
+
+.menu-header {
+    margin-bottom: 50px;
+}
+
+.menu-header span {
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--e-global-color-secondary);
+}
+
+.menu-header h2 {
+    font-size: 42px;
+    margin: 10px 0;
+    color: #000;
+}
+
+/* Grid Layout */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Menu Card */
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border: 1px solid #e1e1e1;
+    border-radius: 12px;
+    background-color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+.menu-item:hover {
+    background-color: var(--e-global-color-primary);
+    color: #000;
+}
+
+.menu-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    margin-right: 20px;
+    transition: width 0.3s ease;
+    /* Smooth scaling */
+}
+
+.menu-info {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.menu-info h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.menu-info p {
+    color: var(--e-global-color-accent);
+    font-size: 14px;
+    margin: 5px 0 0;
+}
+
+/* Highlighted item text color override */
+.menu-item.highlight .menu-info p {
+    color: var(--e-global-color-secondary);
+}
+
+.menu-price {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* Responsive Breakpoints */
+
+/* Image 2 logic: Max width for 2 columns */
+@media (max-width: 1050px) {
+    .menu-section {
+        max-width: 95%;
+    }
+
+    .menu-grid {
+
+        grid-template-columns: repeat(1, 1fr);
+
+    }
+}
+
+/* Image 3 logic: 770px and less */
+@media (max-width: 770px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+
+        /* Single column */
+    }
+
+    .menu-item {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .menu-info {
+        flex-grow: 1;
+        text-align: center;
+    }
+
+
+    .menu-image {
+        width: 200px;
+        /* Reduced image size as requested */
+        height: 200px;
+    }
+
+    .menu-header h2 {
+        font-size: 32px;
+    }
+}
