@@ -3,62 +3,17 @@ import CommonHero from "../components/CommonHero"
 import JoinOurClub from "../components/JoinOurClub"
 import OurTeam from "../components/OurTeam"
 import FAQ from "../components/FAQ"
+import { useEffect } from "react"
 
 function Team() {
-    const details = [
-        {
-            name: "John Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-MWCHWPX-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "John Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-MWCHWPX-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "Jane Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-PKWYH97-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "John Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-EZLWHD7-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "Jane Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-76N6CQC-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "Jane Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-PKWYH97-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "John Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-EZLWHD7-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-        {
-            name: "Jane Doe",
-            position: "CEO",
-            image: "https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-76N6CQC-1.jpg",
-            description: "We are a team of passionate coffee lovers dedicated to providing you with the best coffee experience."
-        },
-    ]
+    useEffect(() => {
+        window.scrollTo(0, 0)
+    }, [])
+
     return (
         <div>
             <CommonHero title={'Team'} />
-            <OurTeam details={details} />
+            <OurTeam type="team" />
             <JoinOurClub />
             <div className="home-faq-wrapper">
                 <div className="faq-contact-container">

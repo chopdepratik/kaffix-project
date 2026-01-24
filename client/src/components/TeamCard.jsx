@@ -1,13 +1,18 @@
 import './TeamCard.css'
 import { FacebookIcon, InstagramIcon, TwitterIcon } from 'lucide-react'
-function TeamCard({ details }) {
+import { getImageUrl } from '../api'
+
+
+function TeamCard({ member }) {
+    const imageUrl = getImageUrl(member.image?.url);
+
     return (
         <div className='team-card'>
-            <img src={details.image} alt={details.name} />
-            <h3>{details.name}</h3>
+            <img src={imageUrl} alt={member.name} />
+            <h3>{member.name}</h3>
             <hr />
             <div className='card-footer'>
-                <p>{details.position}</p>
+                <p>{member.position}</p>
                 <div className="social-links-team">
                     <a href="#"><FacebookIcon /></a>
                     <a href="#"><InstagramIcon /></a>

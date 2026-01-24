@@ -33,7 +33,7 @@ const Header = () => {
                 { name: 'Reservation', path: '/reservation' },
                 { name: 'Team', path: '/team' },
                 { name: 'Blog', path: '/blog' },
-                { name: 'Single Post', path: '/single-post' },
+                { name: 'Single Post', path: '/blog/sustainable-coffee-practices-for-daily-life' },
                 { name: 'Gallery', path: '/gallery' },
                 { name: 'FAQs', path: '/faqs' },
                 { name: '404 Error', path: '/404' }

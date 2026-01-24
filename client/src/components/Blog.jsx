@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import BlogCard from "./BlogCard";
 import "./Blog.css";
+import { STRAPI_URL, getImageUrl } from "../api";
 
 const SAMPLE_BLOGS = [
     {
@@ -53,6 +54,7 @@ const SAMPLE_BLOGS = [
     }
 ];
 
+
 function Blog({ blogLength }) {
     const [blogs, setBlogs] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -60,7 +62,7 @@ function Blog({ blogLength }) {
     useEffect(() => {
         const fetchBlogs = async () => {
             try {
-                const res = await fetch(`${API_URL}/api/blogsd?populate=image`);
+                const res = await fetch(`${STRAPI_URL}/api/blogs?populate=image`);
                 if (!res.ok) throw new Error("Failed to fetch");
                 const json = await res.json();
 
@@ -74,9 +76,7 @@ function Blog({ blogLength }) {
                         day: "numeric",
                     }),
                     slug: item.slug,
-                    image: item.image?.url
-                        ? `${API_URL}${item.image.url}`
-                        : "https://via.placeholder.com/400x300",
+                    image: getImageUrl(item.image?.url) || "https://via.placeholder.com/400x300",
                 }));
 
                 let finalData = formatted;

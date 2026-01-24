@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom';
 import CommonHero from '../components/CommonHero';
 import { Calendar, User, Facebook, Youtube, Twitter } from 'lucide-react';
 import './BlogDetail.css';
+import { STRAPI_URL, getImageUrl } from '../api';
 
-const API_URL = "http://localhost:1337";
 
 const BlogDetail = () => {
     const { slug } = useParams();
@@ -14,7 +14,7 @@ const BlogDetail = () => {
     useEffect(() => {
         const fetchBlog = async () => {
             try {
-                const res = await fetch(`${API_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=image`);
+                const res = await fetch(`${STRAPI_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=image`);
                 const json = await res.json();
 
                 if (json.data && json.data.length > 0) {
@@ -22,7 +22,6 @@ const BlogDetail = () => {
                     const formatted = {
                         id: item.id,
                         title: item.title,
-                        content: item.content,
                         author: item.author,
                         tags: item.tags || "LIFESTYLE", // Fallback if tags don't exist in response
                         date: new Date(item.publishedAt || item.createdAt).toLocaleDateString("en-US", {
@@ -30,9 +29,7 @@ const BlogDetail = () => {
                             month: "long",
                             day: "numeric",
                         }),
-                        image: item.image?.url
-                            ? `${API_URL}${item.image.url}`
-                            : "https://via.placeholder.com/800x500",
+                        image: getImageUrl(item.image?.url) || "https://via.placeholder.com/800x500",
                     };
                     setBlog(formatted);
                 }
@@ -90,7 +87,7 @@ const BlogDetail = () => {
                 <div className="blog-detail-body">
                     {blog.content ? (
                         <div className="blog-body-content">
-                            <p>{blog.content}</p>
+                            {/* <p>{blog.content}</p> */}
                             {dummyContent}
                         </div>
                     ) : dummyContent}

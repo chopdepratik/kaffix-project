@@ -1,29 +1,51 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import './Menu.css';
+import { STRAPI_URL, getImageUrl } from '../api';
 
-const menuData = [
-    { id: 1, name: 'Choco Coffee', price: '$3.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-5PXH6BL.png' },
-    { id: 2, name: 'Matcha Latte', price: '$3.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-6CKM9ZR.png', highlight: true },
-    { id: 3, name: 'Vanilla Latte', price: '$2.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-VY276CN.png' },
-    { id: 4, name: 'Cappucino', price: '$2.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-5PXH6BL.png' },
-    { id: 5, name: 'Caramel Latte', price: '$2.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-6CKM9ZR.png' },
-    { id: 6, name: 'Espresso', price: '$1.00', img: 'https://templates.sparklethings.com/kaffix/wp-content/uploads/sites/89/2025/08/image-VY276CN.png' },
-];
 
-const MenuItem = ({ item }) => (
-    <div className={`menu-item ${item.highlight ? 'highlight' : ''}`}>
-        <img src={item.img} alt={item.name} className="menu-image" />
-        <div className="menu-info">
-            <h3>{item.name}</h3>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+const MenuItem = ({ item }) => {
+    const imageUrl = getImageUrl(item.image?.url);
+
+    return (
+        <div className="menu-item">
+            <img src={imageUrl} alt={item.name} className="menu-image" />
+
+            <div className="menu-info">
+                <h3>{item.name}</h3>
+                <p>{item.description}</p>
+            </div>
+
+            <div className="menu-price">${item.price}</div>
         </div>
-        <div className="menu-price">{item.price}</div>
-    </div>
-);
+    );
+};
 
 export { MenuItem };
 
 const Menu = () => {
+    const [menuData, setMenuData] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchMenu = async () => {
+            try {
+                const res = await fetch(
+                    `${STRAPI_URL}/api/menu-datas?populate=image`
+                );
+                const data = await res.json();
+                setMenuData(data.data);
+            } catch (err) {
+                console.error('Error fetching menu:', err);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchMenu();
+    }, []);
+
+    if (loading) return <p className="menu-loading">Loading menu...</p>;
+
     return (
         <section className="menu-section">
             <header className="menu-header">

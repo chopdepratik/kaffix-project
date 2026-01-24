@@ -2,9 +2,10 @@ import React from 'react';
 import { Check, Quote } from 'lucide-react';
 import './About.css';
 import WhyChooseUs from '../components/WhyChooseUs';
-
+import { useNavigate } from 'react-router-dom';
 
 const About = () => {
+    const navigate = useNavigate()
     return (
         <>
             <section className="kaffix-about">
@@ -41,7 +42,7 @@ const About = () => {
                             </div>
                         </div>
 
-                        <button className="btn-primary about-btn">Learn More</button>
+                        <button className="btn-primary about-btn" onClick={() => navigate("/about")}>Learn More</button>
 
                         <div className="about-quote-box">
                             <div className="quote-text">

@@ -51,7 +51,7 @@ function Menus() {
             <CommonHero title="Menus" />
             <Menu />
             <SpecialDeals />
-            <Testimonial details={details} />
+            <Testimonial componentName="Menus" />
         </div>
     );
 }
